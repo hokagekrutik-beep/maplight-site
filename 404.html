@@ -12,7 +12,7 @@
   // Закрытая ссылка на маршрут: /r/ + 22 знака base64url (как RouteLink.isValid в приложении). Плашка Safari «Открыть»
   // для тех, у кого Maplight уже стоит, несёт саму ссылку (app-argument) — приложение откроет этот маршрут. Номер
   // проверен выражением: в разметку попадают только A–Z, a–z, 0–9, «-» и «_».
-  var routeID = (location.pathname.match(/^\/r\/([A-Za-z0-9_-]{22})\/?$/) || [])[1];
+  var routeID = (location.pathname.match(/^\/r\/([A-Za-z0-9][A-Za-z0-9_-]{21})\/?$/) || [])[1];
   if (routeID) {
     document.write('<meta name="apple-itunes-app" content="app-id=6780222162, app-argument=https://maplight.app/r/' + routeID + '">');
   }
