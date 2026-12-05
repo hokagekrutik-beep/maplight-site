@@ -1,0 +1,21 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": [
+          "XB7A9TTQMW.com.hokage.CityFogExplorer"
+        ],
+        "components": [
+          {
+            "/": "/r/??????????????????????",
+            "comment": "Private link to a Maplight route: /r/ + 22-character id"
+          },
+          {
+            "/": "/r/??????????????????????/",
+            "comment": "Same link with a trailing slash"
+          }
+        ]
+      }
+    ]
+  }
+}

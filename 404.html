@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<!-- В адресе страницы — номер закрытой ссылки на маршрут: кнопка App Store и переходы его не уносят. -->
+<meta name="referrer" content="no-referrer">
+<title>Maplight</title>
+<meta name="description" content="A walking route shared from Maplight.">
+<script>
+  // Закрытая ссылка на маршрут: /r/ + 22 знака base64url (как RouteLink.isValid в приложении). Плашка Safari «Открыть»
+  // для тех, у кого Maplight уже стоит, несёт саму ссылку (app-argument) — приложение откроет этот маршрут. Номер
+  // проверен выражением: в разметку попадают только A–Z, a–z, 0–9, «-» и «_».
+  var routeID = (location.pathname.match(/^\/r\/([A-Za-z0-9_-]{22})\/?$/) || [])[1];
+  if (routeID) {
+    document.write('<meta name="apple-itunes-app" content="app-id=6780222162, app-argument=https://maplight.app/r/' + routeID + '">');
+  }
+</script>
+<style>
+:root{--navy:#070b20;--navy2:#173a72;--teal:#2ad9bd;--teal2:#5cf6da;--ink:#eafffb}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:radial-gradient(120% 90% at 50% 0%,var(--navy2),var(--navy) 70%);color:var(--ink);min-height:100vh;line-height:1.5}
+.wrap{max-width:560px;margin:0 auto;padding:64px 24px}
+.logo{display:flex;align-items:center;gap:14px;margin-bottom:40px;color:var(--ink);text-decoration:none}
+.dot{width:44px;height:44px;border-radius:50%;background:radial-gradient(circle at 40% 35%,var(--teal2),var(--teal) 60%,rgba(42,217,189,.15));box-shadow:0 0 34px rgba(42,217,189,.55)}
+.logo b{font-size:26px;font-weight:600;letter-spacing:.3px}
+h1{font-size:clamp(26px,6vw,36px);font-weight:700;line-height:1.2;margin-bottom:14px}
+.lead{font-size:17px;color:rgba(234,255,251,.82);margin-bottom:32px}
+.cta{display:inline-block;background:var(--teal);color:#04241d;font-weight:600;padding:14px 26px;border-radius:999px;text-decoration:none;font-size:16px;margin:0 12px 12px 0}
+.cta.alt{background:transparent;color:var(--teal2);border:1px solid rgba(92,246,218,.5)}
+.muted{color:rgba(234,255,251,.62);font-size:15px;margin-top:28px}
+a{color:var(--teal2)}
+[hidden]{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="logo" href="/"><span class="dot"></span><b>Maplight</b></a>
+
+  <!-- Закрытая ссылка на маршрут (шаг 22): у страницы нет данных маршрута — только приглашение открыть его в
+       приложении. Сам маршрут лежит в iCloud и открывается только в Maplight. -->
+  <section id="route" hidden>
+    <h1 data-t="routeTitle">Someone shared a walking route with you</h1>
+    <p class="lead" data-t="routeLead">It opens in Maplight — with its places on the map, notes, photos and audio stories that play by themselves when you reach each place.</p>
+    <a class="cta" id="open" href="#" data-t="open">Open in Maplight</a>
+    <a class="cta alt" href="https://apps.apple.com/app/id6780222162" data-t="get">Get Maplight on the App Store</a>
+    <p class="muted" data-t="routeNote">Maplight is an iPhone app. Anyone who has this link can open the route. If Maplight is installed but the button does nothing, open this page in Safari.</p>
+  </section>
+
+  <!-- /r/ с номером не той длины или с чужими знаками: ссылку обрезали или переписали с ошибкой. -->
+  <section id="broken" hidden>
+    <h1 data-t="brokenTitle">This route link is incomplete</h1>
+    <p class="lead" data-t="brokenLead">Part of the link seems to be missing. Ask for the link to be sent again.</p>
+    <a class="cta alt" href="/" data-t="home">Go to the Maplight home page</a>
+  </section>
+
+  <section id="missing" hidden>
+    <h1 data-t="missingTitle">Page not found</h1>
+    <a class="cta alt" href="/" data-t="home">Go to the Maplight home page</a>
+  </section>
+</div>
+<script>
+  // Язык — первый из языков браузера, который знает страница (как в приложении: ru, en, сербский латиницей); иначе en.
+  var texts = {
+    ru: {
+      routeTitle: 'Вам прислали пеший маршрут',
+      routeLead: 'Он открывается в Maplight — с местами на карте, заметками, фото и аудиорассказами, которые звучат сами, когда вы приходите на место.',
+      open: 'Открыть в Maplight',
+      get: 'Скачать Maplight в App Store',
+      routeNote: 'Maplight — приложение для iPhone. Открыть маршрут может любой, у кого есть эта ссылка. Если Maplight установлен, а кнопка не срабатывает, откройте эту страницу в Safari.',
+      brokenTitle: 'Ссылка на маршрут неполная',
+      brokenLead: 'Похоже, часть ссылки потерялась. Попросите прислать её ещё раз.',
+      home: 'На главную страницу Maplight',
+      missingTitle: 'Страница не найдена'
+    },
+    sr: {
+      routeTitle: 'Stigla vam je pešačka ruta',
+      routeLead: 'Otvara se u Maplightu — sa mestima na mapi, beleškama, fotografijama i audio pričama koje počinju same kada stignete do mesta.',
+      open: 'Otvori u Maplightu',
+      get: 'Preuzmi Maplight sa App Store-a',
+      routeNote: 'Maplight je aplikacija za iPhone. Rutu može da otvori svako ko ima ovaj link. Ako je Maplight instaliran, a dugme ne radi, otvorite ovu stranicu u Safariju.',
+      brokenTitle: 'Link ka ruti nije potpun',
+      brokenLead: 'Izgleda da je deo linka izgubljen. Zamolite da vam ga pošalju ponovo.',
+      home: 'Na početnu stranicu Maplighta',
+      missingTitle: 'Stranica nije pronađena'
+    }
+  };
+  var languages = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || 'en'];
+  var lang = 'en';
+  for (var i = 0; i < languages.length; i++) {
+    var code = String(languages[i]).toLowerCase().split('-')[0];
+    if (code === 'en' || texts[code]) { lang = code; break; }
+  }
+  if (texts[lang]) {
+    document.documentElement.lang = lang === 'sr' ? 'sr-Latn' : lang;
+    var nodes = document.querySelectorAll('[data-t]');
+    for (var j = 0; j < nodes.length; j++) {
+      var text = texts[lang][nodes[j].getAttribute('data-t')];
+      if (text) nodes[j].textContent = text;
+    }
+  }
+
+  if (routeID) {
+    document.getElementById('route').hidden = false;
+    // Запасной путь, когда ссылка не открыла приложение сама (встроенный браузер мессенджера, Safari по выбору человека).
+    document.getElementById('open').href = 'com.hokage.cityfogexplorer://r/' + routeID;
+  } else if (/^\/r(\/|$)/.test(location.pathname)) {
+    document.getElementById('broken').hidden = false;
+  } else {
+    document.getElementById('missing').hidden = false;
+  }
+</script>
+</body>
+</html>
