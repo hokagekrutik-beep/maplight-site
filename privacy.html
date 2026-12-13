@@ -22,7 +22,8 @@ hr{border:0;border-top:1px solid rgba(234,255,251,.14);margin:52px 0}
 .back,.lang{font-size:14px}
 .lang{margin:6px 0 28px;color:rgba(234,255,251,.55)}
 section{scroll-margin-top:24px}
-@media (max-width:359px){h1{font-size:7.5vw}}
+@media (max-width:359px){h1{font-size:clamp(1.25rem,7.5vw,1.875rem);overflow-wrap:break-word}}
+@media (max-width:279px){h1{-webkit-hyphens:auto;hyphens:auto}}
 </style>
 </head>
 <body>
